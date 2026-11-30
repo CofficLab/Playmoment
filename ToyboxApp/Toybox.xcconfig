@@ -17,8 +17,9 @@ COMBINE_HIDPI_IMAGES = YES
 PRODUCT_BUNDLE_IDENTIFIER = com.coffic.toybox
 INFOPLIST_KEY_CFBundleDisplayName = PlayMoment
 PRODUCT_NAME = $(TARGET_NAME)
-MARKETING_VERSION = 1.0.0
-CURRENT_PROJECT_VERSION = 3
+// 版本号不在此设置：target xcconfig 会覆盖 project 级 build settings，
+// 导致 CI bump 写入的版本失效（Xcode Cloud 构建出 1.0.0）。版本统一由
+// project.xcproj 的 MARKETING_VERSION / CURRENT_PROJECT_VERSION 管理。
 
 // Info.plist
 INFOPLIST_FILE = ToyboxApp/Info.plist
