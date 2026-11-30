@@ -1,0 +1,34 @@
+//
+// Toybox.xcconfig
+// Toybox 统一游戏合集 target（Debug 与 Release 共用）。
+//
+// 双平台：macOS 走 Lumi ActivityBar 工作台；iOS 走街机式游戏库壳。
+//
+
+#include "../Config/App-Shared.xcconfig"
+
+// 平台与部署目标
+SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx"
+IPHONEOS_DEPLOYMENT_TARGET = 17.0
+MACOSX_DEPLOYMENT_TARGET = 15.5
+COMBINE_HIDPI_IMAGES = YES
+
+// 产品身份
+PRODUCT_BUNDLE_IDENTIFIER = com.coffic.toybox
+INFOPLIST_KEY_CFBundleDisplayName = PlayMoment
+PRODUCT_NAME = $(TARGET_NAME)
+MARKETING_VERSION = 1.0.0
+CURRENT_PROJECT_VERSION = 3
+
+// Info.plist
+INFOPLIST_FILE = ToyboxApp/Info.plist
+GENERATE_INFOPLIST_FILE = YES
+INFOPLIST_KEY_LSApplicationCategoryType = public.app-category.games
+
+// 沙盒与签名
+ENABLE_APP_SANDBOX = YES
+ENABLE_HARDENED_RUNTIME = YES
+
+// 图标与运行时路径
+ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon
+LD_RUNPATH_SEARCH_PATHS = $(inherited) @executable_path/../Frameworks

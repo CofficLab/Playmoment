@@ -1,0 +1,87 @@
+{
+  "version": 1,
+  "variants": [
+    {
+      "id": "default",
+      "sets": [
+        {
+          "offset": 0,
+          "themeTitle": "绿色星球周",
+          "tasks": [
+            {
+              "suffix": "green-city",
+              "title": "本周建 3 座花园，让城市更清新",
+              "requirement": { "type": "build", "building": "garden", "count": 3 },
+              "reward": { "coins": 28, "energy": 2, "hearts": 4 }
+            },
+            {
+              "suffix": "happy-city",
+              "title": "本周收集 18 颗爱心",
+              "requirement": { "type": "collectHearts", "count": 18 },
+              "reward": { "coins": 34, "energy": 2, "hearts": 2 }
+            }
+          ]
+        },
+        {
+          "offset": 1,
+          "themeTitle": "热闹商店周",
+          "tasks": [
+            {
+              "suffix": "market-road",
+              "title": "本周让面包店连上广场",
+              "requirement": { "type": "connect", "building": "bakery" },
+              "reward": { "coins": 36, "energy": 2, "hearts": 3 }
+            },
+            {
+              "suffix": "family-homes",
+              "title": "本周建 4 间小房子",
+              "requirement": { "type": "build", "building": "house", "count": 4 },
+              "reward": { "coins": 30, "energy": 2, "hearts": 4 }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "explorer",
+      "sets": [
+        {
+          "offset": 0,
+          "themeTitle": "彩虹森林周",
+          "tasks": [
+            {
+              "suffix": "forest-gardens",
+              "title": "本周建 4 座花园，照顾彩虹森林",
+              "requirement": { "type": "build", "building": "garden", "count": 4 },
+              "reward": { "coins": 34, "energy": 2, "hearts": 4 }
+            },
+            {
+              "suffix": "forest-smiles",
+              "title": "本周收集 22 颗爱心",
+              "requirement": { "type": "collectHearts", "count": 22 },
+              "reward": { "coins": 40, "energy": 2, "hearts": 3 }
+            }
+          ]
+        },
+        {
+          "offset": 1,
+          "themeTitle": "星光港口周",
+          "tasks": [
+            {
+              "suffix": "port-ready",
+              "title": "本周建 1 座星光港口",
+              "requirement": { "type": "build", "building": "starlightPort", "count": 1 },
+              "reward": { "coins": 42, "energy": 3, "hearts": 4 }
+            },
+            {
+              "suffix": "port-energy",
+              "title": "本周建 2 座能量站",
+              "requirement": { "type": "build", "building": "energyStation", "count": 2 },
+              "reward": { "coins": 36, "energy": 4, "hearts": 2 }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

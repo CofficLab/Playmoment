@@ -1,0 +1,13 @@
+{
+  "id" : "0d15cca4-de73-42dc-9f8c-0fc58244c0a5",
+  "targets" : [
+    {
+      "id" : "d977a0e1-65a8-4f9e-962d-f5bc497a65d3",
+      "name" : "PlayMoment"
+    },
+    {
+      "id" : "379b0a3c-45c8-495f-9343-04498afa7218",
+      "name" : "Toybox"
+    }
+  ]
+}
