@@ -696,7 +696,6 @@ struct XiangqiEngineAITests {
     func cancellationStopsAsyncSearch() async {
         let board = XiangqiEngine.initialBoard()
         let clock = ContinuousClock()
-        let start = clock.now
         let task = Task.detached {
             await XiangqiEngine.chooseMoveAsync(
                 on: board,
@@ -705,10 +704,14 @@ struct XiangqiEngineAITests {
                 maxDecisionMilliseconds: 5_000
             )
         }
+        // 先让搜索在后台真正跑起来再计时：CI 上任务启动/调度延迟可达数秒，
+        // 从创建任务开始计时会把这段等待算成"取消不及时"。
+        try? await Task.sleep(for: .milliseconds(200))
+        let cancelTime = clock.now
         task.cancel()
         _ = await task.value
 
-        #expect(start.duration(to: clock.now) < .seconds(2))
+        #expect(cancelTime.duration(to: clock.now) < .seconds(2))
     }
 }
 
