@@ -1,5 +1,7 @@
 # PlayMoment · 玩一刻
 
+![PlayMoment — sixteen little games inside one calm app](docs/readme-preview-en.webp)
+
 > A cross-platform game collection: 16 mini-games in one app, each a self-contained
 > Lumi plugin. macOS uses the Lumi ActivityBar workbench (one entry per game);
 > iOS uses an arcade-style game library (card grid → push into a game).

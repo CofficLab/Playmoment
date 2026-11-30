@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1400">
+<title>玩一刻 — README hero (zh)</title>
+<link rel="stylesheet" href="../shared/poster.css">
+<link rel="stylesheet" href="../shared/boards.css">
+<link rel="stylesheet" href="../shared/ios.css">
+<link rel="stylesheet" href="../shared/readme.css">
+</head>
+<body class="readme hans">
+<div class="glow"></div>
+
+<div class="copy">
+  <div class="brand-row">
+    <img class="app-icon" src="../assets/playmoment-icon.png" alt="">
+    <span class="app-name">玩一刻</span>
+    <span class="tag">16 款游戏</span>
+  </div>
+  <div class="rule"></div>
+  <h1>十六款小游戏，<br>住进一个安静的应用。</h1>
+  <p class="sub">棋类、益智、街机与儿童启蒙，每个都是 Lumi 插件。Mac 一套工作台，iPhone 与 iPad 一个街机游戏库。</p>
+  <div class="chips">
+    <span class="chip"><i></i>macOS 15.5+</span>
+    <span class="chip"><i></i>iPhone · iPad</span>
+    <span class="chip"><i></i>16 款游戏，一个游戏库</span>
+  </div>
+</div>
+
+<div class="window-slot">
+  <div class="window-scale"><div class="mac-window" id="mac"></div></div>
+</div>
+
+<div class="phone-slot">
+  <div class="phone-scale"><div id="phone"></div></div>
+</div>
+
+<script src="../shared/data.js"></script>
+<script src="../shared/ios.js"></script>
+<script src="../shared/mac.js"></script>
+<script>renderPlayMomentMac({ lang: 'hans', view: 'gomoku', target: '#mac' });</script>
+<script>renderPlayMomentIOS({ lang: 'hans', view: 'library', target: '#phone' });</script>
+</body>
+</html>

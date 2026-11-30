@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1400">
+<title>PlayMoment — README hero (en)</title>
+<link rel="stylesheet" href="../shared/poster.css">
+<link rel="stylesheet" href="../shared/boards.css">
+<link rel="stylesheet" href="../shared/ios.css">
+<link rel="stylesheet" href="../shared/readme.css">
+</head>
+<body class="readme en">
+<div class="glow"></div>
+
+<div class="copy">
+  <div class="brand-row">
+    <img class="app-icon" src="../assets/playmoment-icon.png" alt="">
+    <span class="app-name">PlayMoment</span>
+    <span class="tag">16 Games</span>
+  </div>
+  <div class="rule"></div>
+  <h1>Sixteen little games,<br>inside one calm app.</h1>
+  <p class="sub">Board games, logic puzzles, arcade classics and kids' learning — every game is a Lumi plugin. One workbench on the Mac, an arcade-style library on iPhone and iPad.</p>
+  <div class="chips">
+    <span class="chip"><i></i>macOS 15.5+</span>
+    <span class="chip"><i></i>iPhone · iPad</span>
+    <span class="chip"><i></i>16 games, one library</span>
+  </div>
+</div>
+
+<div class="window-slot">
+  <div class="window-scale"><div class="mac-window" id="mac"></div></div>
+</div>
+
+<div class="phone-slot">
+  <div class="phone-scale"><div id="phone"></div></div>
+</div>
+
+<script src="../shared/data.js"></script>
+<script src="../shared/ios.js"></script>
+<script src="../shared/mac.js"></script>
+<script>renderPlayMomentMac({ lang: 'en', view: 'gomoku', target: '#mac' });</script>
+<script>renderPlayMomentIOS({ lang: 'en', view: 'library', target: '#phone' });</script>
+</body>
+</html>
