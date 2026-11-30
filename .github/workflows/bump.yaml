@@ -15,7 +15,8 @@ env:
 
 jobs:
   verify:
-    runs-on: macos-latest
+    # 工程使用 Xcode 26 起的新格式 project.xcproj，需 Xcode 27 镜像才能构建
+    runs-on: xcode-27
     steps:
       - uses: actions/checkout@v4
         with:
