@@ -12,7 +12,9 @@
 CODE_SIGN_STYLE = Automatic
 
 // 团队
-DEVELOPMENT_TEAM = Y6HZ9JJYV6
+// 开源仓库不内置团队 ID：本地签名团队写在 Config/Local.xcconfig（不入库），
+// fork 用户各自填自己的 DEVELOPMENT_TEAM；CI 构建使用 CODE_SIGNING_ALLOWED=NO。
+#include? "Local.xcconfig"
 
 // Swift
 SWIFT_VERSION = 6.0

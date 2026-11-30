@@ -20,12 +20,23 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 1
+      - name: 验证脚本回归测试
+        run: |
+          bash scripts/tests/test-bump-version.sh
+          bash scripts/tests/test-shell-scripts.sh
+      - name: 验证本地化语言标签一致
+        run: python3 scripts/check-localizations.py
+      - name: 验证 App Store 元数据
+        run: python3 scripts/check-metadata.py
+      - name: 验证各 Swift 包测试
+        run: ./scripts/test-all-packages.sh
       - name: 验证项目可构建
         run: |
           xcodebuild -project ${{ env.PROJECT }} -scheme Toybox \
-            -destination 'platform=macOS' \
+            -destination 'generic/platform=macOS' \
             -configuration Debug \
-            build | xcbeautify --renderer github-actions
+            CODE_SIGNING_ALLOWED=NO \
+            build
 
   bump:
     needs: verify

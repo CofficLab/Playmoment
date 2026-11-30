@@ -1,10 +1,10 @@
 # PlayMoment · 玩一刻
 
-> A cross-platform game collection: 17 mini-games in one app, each a self-contained
+> A cross-platform game collection: 16 mini-games in one app, each a self-contained
 > Lumi plugin. macOS uses the Lumi ActivityBar workbench (one entry per game);
 > iOS uses an arcade-style game library (card grid → push into a game).
 >
-> 跨平台游戏合集：17 个小游戏装进一个 App，每个游戏都是独立的 Lumi 插件。
+> 跨平台游戏合集：16 个小游戏装进一个 App，每个游戏都是独立的 Lumi 插件。
 > macOS 采用 Lumi 同款 ActivityBar 工作台（一个游戏一个入口）；iOS 采用街机式
 > 游戏库（卡片网格 → 推入游戏）。同一批入口驱动两端。
 
@@ -59,7 +59,7 @@ assembly framework (Kernel / Provider / Plugin):
 |---------|------|
 | `GameActivityKit` | Shared activity-entry assembly: injects a game view into the workbench content area on entry activation (`nil → set` + `.id` forced replacement). |
 | `GameLogKit` | Lightweight logging/threading protocols shared by the game plugins. |
-| `Plugin*Pod` / `Plugin*` (×17) | One self-contained SuperPlugin per game. |
+| `Plugin*Pod` / `Plugin*` (×16) | One self-contained SuperPlugin per game. |
 
 ### Remote dependencies
 
@@ -84,12 +84,16 @@ All Lumi infrastructure is consumed as remote Swift packages:
 ## Build
 
 ```bash
-xcodebuild -project Toybox.xcodeproj -scheme Toybox \
+xcodebuild -project PlayMoment.xcodeproj -scheme Toybox \
   -configuration Debug -destination "generic/platform=macOS" build
 ```
 
-Open `Toybox.xcodeproj` in Xcode and run the **Toybox** scheme.
+Open `PlayMoment.xcodeproj` in Xcode and run the **Toybox** scheme.
+Signing works out of the box only if you provide your own team in
+`Config/Local.xcconfig` (see `Config/Base.xcconfig`); CI builds use
+`CODE_SIGNING_ALLOWED=NO`.
 
 ## License
 
-Copyright © CofficLab. All rights reserved.
+PlayMoment is licensed under the GNU General Public License v3.0.
+See [LICENSE](LICENSE) for the full text.

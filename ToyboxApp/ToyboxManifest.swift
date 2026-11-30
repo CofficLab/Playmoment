@@ -102,7 +102,7 @@ enum ToyboxManifest {
                 wireWorkbench(kernel: kernel)
             },
             features: HostFeatures(
-                // 17 个游戏插件使场景构建变慢：启动期显式补开窗会与 SwiftUI
+                // 16 个游戏插件使场景构建变慢：启动期显式补开窗会与 SwiftUI
                 // 自动首窗叠加，dedupe 关错窗后残留幽灵窗表面。前台启动只依赖
                 // SwiftUI 自动首窗（单来源，无重复可关）。
                 opensMainWindowOnLaunch: false,

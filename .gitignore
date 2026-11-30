@@ -17,3 +17,8 @@ DerivedData/
 .swiftpm/
 # Library packages resolve via the app workspace pin; don't track nested pins.
 Packages/*/Package.resolved
+
+# 本地签名配置（含团队 ID）
+Config/Local.xcconfig
+# Python
+__pycache__/
