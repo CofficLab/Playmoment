@@ -1,7 +1,7 @@
 "App Name" = "PlayMoment";
-"Game Library" = "Game Library";
-"%lld games, one tap to play" = "%lld games, one tap to play";
-"No games enabled" = "No games enabled";
-"Last played" = "Last played";
-"Play" = "Play";
-"Settings" = "Settings";
+"Game Library" = "遊戲庫";
+"%lld games, one tap to play" = "%lld 個遊戲，一鍵暢玩";
+"No games enabled" = "沒有啟用遊戲";
+"Last played" = "最後玩過";
+"Play" = "玩";
+"Settings" = "設定";
