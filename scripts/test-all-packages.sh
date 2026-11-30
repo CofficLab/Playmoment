@@ -31,7 +31,9 @@ for dir in Packages/*/; do
         continue
     fi
 
-    if output=$(cd "$dir" && swift test 2>&1); then
+    # 串行执行：并行跑 CPU 密集测试会在 CI 上互相抢核，让计时类断言（时间预算、
+    # 取消延迟）因调度饥饿而抖动。
+    if output=$(cd "$dir" && swift test --no-parallel 2>&1); then
         line=$(echo "$output" | grep -oE "Test run with [0-9]+ tests? in [0-9]+ suites? passed" | tail -1)
         count=$(echo "$line" | grep -oE "[0-9]+" | head -1)
         PASS+=("$pkg: ${count:-?} tests")
