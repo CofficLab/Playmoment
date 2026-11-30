@@ -57,18 +57,37 @@ jobs:
           LAST_TAG=$(git describe --tags --match "v*" --abbrev=0 2>/dev/null || echo "v0.0.0")
           LAST_TAG="${LAST_TAG#v}"
 
-          # 计算新版本
-          NEW_VERSION=$(.github/scripts/calculate-version.sh)
-          echo "new_version=$NEW_VERSION" >> $GITHUB_ENV
-          echo "prev_version=$LAST_TAG" >> $GITHUB_ENV
-          echo "New Version: $NEW_VERSION"
+          # 本次提交若手动修改了 MARKETING_VERSION，则尊重手动值：
+          # 不自动递增版本号与构建号（构建号以工程文件中的值为准）。
+          MANUAL_VERSION=""
+          if git rev-parse HEAD^ >/dev/null 2>&1; then
+            MANUAL_VERSION=$(git diff HEAD^ HEAD -- ${{ env.PROJECT }}/project.xcproj \
+              | grep -E '^\+.*"MARKETING_VERSION"' \
+              | head -1 \
+              | sed 's/.*"MARKETING_VERSION": *"\([^"]*\)".*/\1/' || true)
+          fi
+
+          if [ -n "$MANUAL_VERSION" ]; then
+            echo "manual_version=true" >> $GITHUB_ENV
+            echo "new_version=$MANUAL_VERSION" >> $GITHUB_ENV
+            echo "prev_version=$LAST_TAG" >> $GITHUB_ENV
+            echo "Manual Version: $MANUAL_VERSION（保留手动构建号）"
+          else
+            echo "manual_version=false" >> $GITHUB_ENV
+            NEW_VERSION=$(.github/scripts/calculate-version.sh)
+            echo "new_version=$NEW_VERSION" >> $GITHUB_ENV
+            echo "prev_version=$LAST_TAG" >> $GITHUB_ENV
+            echo "New Version: $NEW_VERSION"
+          fi
 
       - name: Update Xcode Project Version
+        if: env.manual_version != 'true'
         run: |
           # 直接更新 project.xcproj 中的 MARKETING_VERSION（JSON 格式）
           sed -i '' "s/\"MARKETING_VERSION\": \"[^\"]*\"/\"MARKETING_VERSION\": \"${{ env.new_version }}\"/" ${{ env.PROJECT }}/project.xcproj
 
       - name: 更新构建号
+        if: env.manual_version != 'true'
         run: |
           # 更新 CURRENT_PROJECT_VERSION（直接改 JSON）
           CURRENT_BUILD=$(grep -m1 '"CURRENT_PROJECT_VERSION"' ${{ env.PROJECT }}/project.xcproj | sed 's/.*: *"\([0-9]*\)".*/\1/' | xargs)
@@ -93,6 +112,17 @@ jobs:
           tagging_message: ${{ env.tag }}
           push_options: "--tags"
           branch: ${{ github.ref_name }}
+
+      - name: 打标签（手动版本兜底）
+        if: env.manual_version == 'true'
+        run: |
+          # 手动改版本时没有文件改动，auto-commit-action 可能跳过打标签
+          if git rev-parse -q --verify "refs/tags/${{ env.tag }}" >/dev/null; then
+            echo "标签已存在：${{ env.tag }}"
+          else
+            git tag "${{ env.tag }}"
+            git push origin "refs/tags/${{ env.tag }}"
+          fi
 
       - name: 输出最终摘要
         if: always()
