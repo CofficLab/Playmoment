@@ -36,11 +36,14 @@ for dir in Packages/*/; do
         count=$(echo "$line" | grep -oE "[0-9]+" | head -1)
         PASS+=("$pkg: ${count:-?} tests")
     else
-        reason=$(echo "$output" | grep -E "error:|signal code|Expectation failed" | head -1)
+        # 排除 SPM 缓存类 warning，避免把无害警告误当成失败原因
+        reason=$(echo "$output" | grep -E "error:|signal code|Expectation failed" | grep -vE "^[[:space:]]*warning:" | head -1)
         FAIL+=("$pkg: ${reason:-测试失败}")
         # 在 CI 日志里输出完整错误（collapsible），方便定位编译 / 测试失败原因
         echo "::group::❌ $pkg 详细错误"
-        echo "$output" | grep -E "error:|note:|\^" | head -40
+        echo "$output" | grep -E "error:|note:|\^" | grep -vE "^[[:space:]]*warning:" | head -40
+        echo "--- 输出末尾 60 行 ---"
+        echo "$output" | tail -60
         echo "::endgroup::"
     fi
 done
