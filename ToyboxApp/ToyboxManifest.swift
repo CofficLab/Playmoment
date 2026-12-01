@@ -22,19 +22,11 @@ import PluginAbout
 import PluginToast
 // Plugin imports — 游戏业务
 import PluginChessPod
-import PluginDotMine
-import PluginEmotionMatch
 import GomokuPlugin
-import PluginGuessShapeColorPod
-import PluginHanZiPod
-import PluginHuluPlanetPod
 import PluginJungleChessPod
 import PluginKlotskiPod
 import PluginLinkPod
-import PluginPlantDefensePod
-import PluginSnakeKidsPod
 import PluginSokobanPod
-import PluginSpotDifferencePod
 import PluginSudokuPod
 import PluginXiangqiPod
 
@@ -102,7 +94,7 @@ enum ToyboxManifest {
                 wireWorkbench(kernel: kernel)
             },
             features: HostFeatures(
-                // 16 个游戏插件使场景构建变慢：启动期显式补开窗会与 SwiftUI
+                // 8 个游戏插件使场景构建变慢：启动期显式补开窗会与 SwiftUI
                 // 自动首窗叠加，dedupe 关错窗后残留幽灵窗表面。前台启动只依赖
                 // SwiftUI 自动首窗（单来源，无重复可关）。
                 opensMainWindowOnLaunch: false,
@@ -166,38 +158,6 @@ enum ToyboxManifest {
             id: "\(LinkPodPlugin.pluginID).entry",
             title: "经典连连看", systemImage: "link", order: 40,
             scrollsContent: false
-        )
-        static let dotMine = GameActivityEntry(
-            id: "\(DotMinePlugin.pluginID).entry",
-            title: "泡泡矿场", systemImage: "sparkles", order: 50
-        )
-        static let snake = GameActivityEntry(
-            id: "\(SnakeKidsPodPlugin.pluginID).entry",
-            title: "贪吃蛇", systemImage: "gamecontroller.fill", order: 60
-        )
-        static let hanZi = GameActivityEntry(
-            id: "\(HanZiPodPlugin.pluginID).entry",
-            title: "汉字识字", systemImage: "character", order: 70
-        )
-        static let emotion = GameActivityEntry(
-            id: "\(EmotionMatchPlugin.pluginID).entry",
-            title: "情绪配对", systemImage: "face.smiling", order: 80
-        )
-        static let guessShapeColor = GameActivityEntry(
-            id: "\(GuessShapeColorPodPlugin.pluginID).entry",
-            title: "猜图形颜色", systemImage: "paintpalette", order: 90
-        )
-        static let spotDifference = GameActivityEntry(
-            id: "\(SpotDifferencePodPlugin.pluginID).entry",
-            title: "找不同", systemImage: "magnifyingglass", order: 100
-        )
-        static let plantDefense = GameActivityEntry(
-            id: "\(PlantDefensePodPlugin.pluginID).entry",
-            title: "植物保卫战", systemImage: "leaf", order: 110
-        )
-        static let huluPlanet = GameActivityEntry(
-            id: "\(HuluPlanetPodPlugin.pluginID).entry",
-            title: "葫芦星球", systemImage: "building.2", order: 120
         )
     }
 
@@ -296,14 +256,6 @@ enum ToyboxManifest {
         plugins.append(KlotskiPodPlugin(policy: .enabledByDefault, activityEntry: GameCatalog.klotski))
         plugins.append(SokobanPodPlugin(policy: .enabledByDefault, activityEntry: GameCatalog.sokoban))
         plugins.append(LinkPodPlugin(policy: .enabledByDefault, activityEntry: GameCatalog.link))
-        plugins.append(DotMinePlugin(policy: .enabledByDefault, activityEntry: GameCatalog.dotMine))
-        plugins.append(SnakeKidsPodPlugin(policy: .enabledByDefault, activityEntry: GameCatalog.snake))
-        plugins.append(HanZiPodPlugin(policy: .enabledByDefault, activityEntry: GameCatalog.hanZi))
-        plugins.append(EmotionMatchPlugin(policy: .enabledByDefault, activityEntry: GameCatalog.emotion))
-        plugins.append(GuessShapeColorPodPlugin(policy: .enabledByDefault, activityEntry: GameCatalog.guessShapeColor))
-        plugins.append(SpotDifferencePodPlugin(policy: .enabledByDefault, activityEntry: GameCatalog.spotDifference))
-        plugins.append(PlantDefensePodPlugin(policy: .enabledByDefault, activityEntry: GameCatalog.plantDefense))
-        plugins.append(HuluPlanetPodPlugin(policy: .enabledByDefault, activityEntry: GameCatalog.huluPlanet))
 
         return plugins
     }

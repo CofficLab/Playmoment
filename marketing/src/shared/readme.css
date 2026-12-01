@@ -1,0 +1,112 @@
+/* PlayMoment README hero — 1400 × 700 CSS px, rendered at 2× (2800 × 1400).
+   Left: copy. Right: macOS workbench window with the iOS library floating
+   in front. Reuses poster.css / ios.css for the two interface mocks. */
+
+body.readme {
+  position: relative;
+  width: 1400px;
+  height: 700px;
+  overflow: hidden;
+  font-family: var(--c-sans);
+  color: #f0f1f6;
+  background: #0b0c12;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: geometricPrecision;
+}
+
+.readme .glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(46% 58% at 76% 22%, rgba(124, 92, 255, 0.20), rgba(124, 92, 255, 0) 70%),
+    radial-gradient(40% 48% at 14% 100%, rgba(214, 51, 201, 0.14), rgba(214, 51, 201, 0) 70%);
+}
+
+/* ===================== Copy ===================== */
+
+.copy {
+  position: absolute;
+  left: 72px;
+  top: 96px;
+  width: 460px;
+  z-index: 4;
+}
+
+.copy .brand-row .app-icon { width: 36px; height: 36px; border-radius: 8.5px; }
+.copy .brand-row .app-name { font-size: 18px; }
+
+.copy .rule { margin-top: 24px; }
+
+.copy h1 {
+  margin-top: 20px;
+  font-size: 34px;
+  line-height: 1.2;
+  font-weight: 800;
+  letter-spacing: 0.002em;
+  color: #fff;
+}
+
+.copy .sub {
+  margin-top: 16px;
+  max-width: 400px;
+  font-size: 15.5px;
+  line-height: 1.66;
+  color: rgba(255, 255, 255, 0.62);
+}
+
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 26px; }
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: #cfd3de;
+}
+.chip i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--c-accent);
+}
+
+/* ===================== Window + phone ===================== */
+
+.window-slot {
+  position: absolute;
+  left: 540px;
+  top: 108px;
+  width: 780px;
+  height: 464px;
+  z-index: 2;
+}
+.window-scale {
+  width: 1180px;
+  height: 700px;
+  transform: scale(0.661);
+  transform-origin: top left;
+}
+.window-scale .mac-window { height: 700px; }
+
+.phone-slot {
+  position: absolute;
+  right: 20px;
+  top: 140px;
+  width: 204px;
+  height: 444px;
+  z-index: 3;
+}
+.phone-scale {
+  width: 440px;
+  height: 956px;
+  transform: scale(0.464);
+  transform-origin: top left;
+  filter: drop-shadow(0 26px 50px rgba(0, 0, 0, 0.55));
+}
+.phone-scale .iphone { border-radius: 34px; }

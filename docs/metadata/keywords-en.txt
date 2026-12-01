@@ -1,0 +1,1 @@
+games,mini games,board games,sudoku,chess,gomoku,puzzle,snake,kids,arcade,offline

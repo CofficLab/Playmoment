@@ -1,0 +1,281 @@
+/* PlayMoment App Store posters — macOS landscape identity.
+   Canvas: 1440 × 900 CSS px, rendered at 2× (2880 × 1800). */
+
+:root {
+  --c-window:   #14151c;
+  --c-sidebar:  #1b1d26;
+  --c-toolbar:  rgba(255, 255, 255, 0.035);
+  --c-line:     rgba(255, 255, 255, 0.10);
+  --c-text:     #f0f1f6;
+  --c-secondary:#a8adbe;
+  --c-muted:    #767b8d;
+  --c-accent:   #7c5cff;
+  --c-magenta:  #d633c9;
+  --c-cyan:     #35e0ea;
+  --c-green:    #30d158;
+  --c-orange:   #ff9f0a;
+  --c-red:      #ff453a;
+  --c-sans:     -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'PingFang SC',
+                'Hiragino Sans', 'Apple SD Gothic Neo', 'Helvetica Neue', sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body.poster {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 1440px;
+  height: 900px;
+  overflow: hidden;
+  font-family: var(--c-sans);
+  color: var(--c-text);
+  background: #0b0c12;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: geometricPrecision;
+}
+
+.bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(70% 60% at 84% 4%, rgba(124, 92, 255, 0.20), rgba(124, 92, 255, 0) 68%),
+    radial-gradient(55% 55% at 4% 100%, rgba(214, 51, 201, 0.18), rgba(214, 51, 201, 0) 70%),
+    linear-gradient(135deg, #0b0c12 0%, #151228 52%, #0e1118 100%);
+}
+.bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(130% 110% at 50% 40%, rgba(0, 0, 0, 0) 60%, rgba(0, 0, 0, 0.38) 100%);
+}
+
+/* ===================== Header copy ===================== */
+
+.header { position: relative; margin: 26px 48px 0; z-index: 4; }
+
+.brand-row { display: flex; align-items: center; }
+.brand-row .app-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 9px;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.14), 0 10px 24px rgba(0, 0, 0, 0.55);
+}
+.brand-row .app-name {
+  margin-left: 12px;
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: #fff;
+}
+.brand-row .tag {
+  margin-left: 12px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(124, 92, 255, 0.16);
+  border: 1px solid rgba(124, 92, 255, 0.38);
+  color: #c3baff;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.rule {
+  width: 44px;
+  height: 4px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--c-accent), var(--c-magenta));
+  margin: 14px 0 0 2px;
+}
+
+.header h1 {
+  margin-top: 12px;
+  font-size: 29px;
+  font-weight: 800;
+  line-height: 1.22;
+  letter-spacing: 0.004em;
+  color: #fff;
+}
+.header .sub {
+  margin-top: 8px;
+  max-width: 980px;
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: var(--c-secondary);
+}
+
+/* ===================== Window ===================== */
+
+.window-area {
+  position: relative;
+  flex: 1;
+  display: flex;
+  margin: 16px 48px 30px;
+  min-height: 0;
+  z-index: 2;
+}
+
+.mac-window {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 22px 68px rgba(0, 0, 0, 0.50), 0 0 90px rgba(124, 92, 255, 0.12);
+  background: var(--c-window);
+}
+
+.window-titlebar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 14px;
+  height: 38px;
+  background: rgba(0, 0, 0, 0.22);
+  flex-shrink: 0;
+  user-select: none;
+}
+.traffic-light { width: 12px; height: 12px; border-radius: 50%; }
+.tl-red { background: var(--c-red); }
+.tl-orange { background: var(--c-orange); }
+.tl-green { background: var(--c-green); }
+.win-title {
+  flex: 1;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--c-secondary);
+}
+.win-trail { width: 52px; }
+
+.window-body { flex: 1; display: flex; flex-direction: row; min-height: 0; }
+
+/* ====== Activity bar ====== */
+
+.activity-bar {
+  width: 52px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 8px;
+  background: var(--c-sidebar);
+  flex-shrink: 0;
+}
+.ab-item {
+  position: relative;
+  width: 52px;
+  height: 33px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--c-muted);
+}
+.ab-item.selected { color: var(--c-text); }
+.ab-item.selected::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 3px;
+  height: 20px;
+  border-radius: 2px;
+  background: var(--c-accent);
+}
+
+/* ====== Workbench ====== */
+
+.wb { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+
+.wb-toolbar {
+  display: flex;
+  align-items: center;
+  height: 40px;
+  padding: 0 16px;
+  background: var(--c-toolbar);
+  border-bottom: 1px solid var(--c-line);
+  flex-shrink: 0;
+}
+.wb-brand { display: flex; align-items: center; gap: 7px; color: var(--c-text); }
+.wb-brand em { font-style: normal; font-size: 13px; font-weight: 600; }
+.wb-space { flex: 1; }
+.wb-gear { display: flex; color: var(--c-secondary); }
+
+.wb-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 14px 22px 18px;
+  min-height: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(80% 70% at 78% 0%, rgba(124, 92, 255, 0.10), rgba(124, 92, 255, 0) 62%),
+    radial-gradient(70% 60% at 0% 100%, rgba(214, 51, 201, 0.08), rgba(214, 51, 201, 0) 60%),
+    #12131a;
+}
+
+.mhead {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.mtitle { font-size: 21px; font-weight: 700; letter-spacing: -0.2px; }
+.mhead-right { display: flex; align-items: center; gap: 8px; }
+.score-line { font-size: 13px; color: rgba(255, 255, 255, 0.55); }
+
+.center-wrap {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+}
+
+/* Window-scale overrides for shared boards */
+.wb .sudoku { width: 468px; }
+.wb .scell { height: 52px; font-size: 21px; }
+.wb .keypad { width: 468px; margin-top: 12px; }
+.wb .keypad span { height: 46px; }
+.wb .snake-scale { transform: scale(1.16); transform-origin: center; }
+.wb .xpiece { width: 42px; height: 42px; margin: -21px 0 0 -21px; font-size: 22px; }
+
+/* ====== Hanzi ====== */
+
+.hanzi-card.mac { flex: none; width: 620px; height: 430px; }
+.hanzi-card.mac .hanzi-grid { width: 300px; height: 300px; margin: 12px 0; }
+.hanzi-card.mac .hanzi-grid span { font-size: 200px; }
+
+/* ====== Settings ====== */
+
+.settings-page { flex: 1; display: flex; flex-direction: column; min-height: 0; }
+.set-title { font-size: 26px; font-weight: 700; }
+.set-sub { margin-top: 3px; font-size: 12.5px; color: rgba(255, 255, 255, 0.5); }
+.set-grid {
+  margin-top: 14px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px 14px;
+}
+.set-grid.single { grid-template-columns: 1fr 1fr; margin-top: 9px; }
+.set-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 13px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  font-size: 13.5px;
+}
+.set-icon { display: flex; }
+.set-name { flex: 1; }
+.set-value { font-size: 12.5px; color: rgba(255, 255, 255, 0.5); }
+.set-row .toggle { width: 40px; height: 24px; }
+.set-row .toggle i { width: 20px; height: 20px; left: 18px; }
+.set-row .toggle.off i { left: 2px; }
