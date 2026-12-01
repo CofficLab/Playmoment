@@ -1,12 +1,12 @@
 # PlayMoment · 玩一刻
 
-![PlayMoment — sixteen little games inside one calm app](docs/readme-preview-en.webp)
+![PlayMoment — eight little games inside one calm app](docs/readme-preview-en.webp)
 
-> A cross-platform game collection: 16 mini-games in one app, each a self-contained
+> A cross-platform game collection: 8 mini-games in one app, each a self-contained
 > Lumi plugin. macOS uses the Lumi ActivityBar workbench (one entry per game);
 > iOS uses an arcade-style game library (card grid → push into a game).
 >
-> 跨平台游戏合集：16 个小游戏装进一个 App，每个游戏都是独立的 Lumi 插件。
+> 跨平台游戏合集：8 个小游戏装进一个 App，每个游戏都是独立的 Lumi 插件。
 > macOS 采用 Lumi 同款 ActivityBar 工作台（一个游戏一个入口）；iOS 采用街机式
 > 游戏库（卡片网格 → 推入游戏）。同一批入口驱动两端。
 
@@ -22,14 +22,6 @@
 | 6 | Klotski | 华容道 | `PluginKlotskiPod` |
 | 7 | Sokoban | 推箱子 | `PluginSokobanPod` |
 | 8 | Link | 经典连连看 | `PluginLinkPod` |
-| 9 | Dot Mine | 泡泡矿场 | `PluginDotMine` |
-| 10 | Snake | 贪吃蛇 | `PluginSnakeKidsPod` |
-| 11 | HanZi | 汉字识字 | `PluginHanZiPod` |
-| 12 | Emotion Match | 情绪配对 | `PluginEmotionMatch` |
-| 13 | Guess Shape & Color | 猜图形颜色 | `PluginGuessShapeColorPod` |
-| 14 | Spot the Difference | 找不同 | `PluginSpotDifferencePod` |
-| 15 | Plant Defense | 植物保卫战 | `PluginPlantDefensePod` |
-| 16 | Hulu Planet | 葫芦星球 | `PluginHuluPlanetPod` |
 
 Every game is assembled with `.enabledByDefault` and an `activityEntry`, so users can
 enable/disable it in Plugin Management; the ActivityBar entry hides/restores with the
@@ -61,7 +53,7 @@ assembly framework (Kernel / Provider / Plugin):
 |---------|------|
 | `GameActivityKit` | Shared activity-entry assembly: injects a game view into the workbench content area on entry activation (`nil → set` + `.id` forced replacement). |
 | `GameLogKit` | Lightweight logging/threading protocols shared by the game plugins. |
-| `Plugin*Pod` / `Plugin*` (×16) | One self-contained SuperPlugin per game. |
+| `Plugin*Pod` / `Plugin*` (×8) | One self-contained SuperPlugin per game. |
 
 ### Remote dependencies
 

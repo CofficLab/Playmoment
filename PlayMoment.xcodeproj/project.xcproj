@@ -117,22 +117,7 @@
       "path": "Packages/PluginChessPod",
     }, {
       "kind": "local",
-      "path": "Packages/PluginDotMine",
-    }, {
-      "kind": "local",
-      "path": "Packages/PluginEmotionMatch",
-    }, {
-      "kind": "local",
       "path": "Packages/PluginGomoku",
-    }, {
-      "kind": "local",
-      "path": "Packages/PluginGuessShapeColorPod",
-    }, {
-      "kind": "local",
-      "path": "Packages/PluginHanZiPod",
-    }, {
-      "kind": "local",
-      "path": "Packages/PluginHuluPlanetPod",
     }, {
       "kind": "local",
       "path": "Packages/PluginJungleChessPod",
@@ -144,16 +129,7 @@
       "path": "Packages/PluginLinkPod",
     }, {
       "kind": "local",
-      "path": "Packages/PluginPlantDefensePod",
-    }, {
-      "kind": "local",
-      "path": "Packages/PluginSnakeKidsPod",
-    }, {
-      "kind": "local",
       "path": "Packages/PluginSokobanPod",
-    }, {
-      "kind": "local",
-      "path": "Packages/PluginSpotDifferencePod",
     }, {
       "kind": "local",
       "path": "Packages/PluginSudokuPod",
@@ -287,28 +263,8 @@
           "product-name": "PluginChessPod",
           "build-phase": { "build-phase": "frameworks" },
         }, {
-          "package": "PluginDotMine",
-          "product-name": "PluginDotMine",
-          "build-phase": { "build-phase": "frameworks" },
-        }, {
-          "package": "PluginEmotionMatch",
-          "product-name": "PluginEmotionMatch",
-          "build-phase": { "build-phase": "frameworks" },
-        }, {
           "package": "PluginGomoku",
           "product-name": "PluginGomoku",
-          "build-phase": { "build-phase": "frameworks" },
-        }, {
-          "package": "PluginGuessShapeColorPod",
-          "product-name": "PluginGuessShapeColorPod",
-          "build-phase": { "build-phase": "frameworks" },
-        }, {
-          "package": "PluginHanZiPod",
-          "product-name": "PluginHanZiPod",
-          "build-phase": { "build-phase": "frameworks" },
-        }, {
-          "package": "PluginHuluPlanetPod",
-          "product-name": "PluginHuluPlanetPod",
           "build-phase": { "build-phase": "frameworks" },
         }, {
           "package": "PluginJungleChessPod",
@@ -323,20 +279,8 @@
           "product-name": "PluginLinkPod",
           "build-phase": { "build-phase": "frameworks" },
         }, {
-          "package": "PluginPlantDefensePod",
-          "product-name": "PluginPlantDefensePod",
-          "build-phase": { "build-phase": "frameworks" },
-        }, {
-          "package": "PluginSnakeKidsPod",
-          "product-name": "PluginSnakeKidsPod",
-          "build-phase": { "build-phase": "frameworks" },
-        }, {
           "package": "PluginSokobanPod",
           "product-name": "PluginSokobanPod",
-          "build-phase": { "build-phase": "frameworks" },
-        }, {
-          "package": "PluginSpotDifferencePod",
-          "product-name": "PluginSpotDifferencePod",
           "build-phase": { "build-phase": "frameworks" },
         }, {
           "package": "PluginSudokuPod",
