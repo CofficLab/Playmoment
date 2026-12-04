@@ -1,13 +1,11 @@
-import LumiUI
 import SwiftUI
 
-/// 推箱子主界面：棋盘、方向键与对局命令；设置收进独立按钮。
+/// 推箱子主界面：棋盘、方向键与对局命令。
 ///
 /// macOS 只保留棋盘与方向键，重开/悔棋与设置入口都在窗口工具栏；
-/// iOS 保留头部与棋盘下方的命令栏。
+/// iOS 设置在导航栏右上角，重开/悔棋留在棋盘下方。
 struct SokobanView: View {
     @ObservedObject var viewModel: SokobanViewModel
-    @LumiTheme private var theme
     #if os(iOS)
     @State private var showingSettings = false
     #endif
@@ -45,11 +43,10 @@ struct SokobanView: View {
 
         return VStack(spacing: spacing) {
             #if os(iOS)
-            header
             SokobanBoardView(viewModel: viewModel)
                 .frame(width: maxBoardWidth, height: maxBoardWidth / aspect)
             #else
-            // macOS 无头部与命令栏：棋盘按剩余高度自适应，重开/悔棋在窗口工具栏。
+            // macOS 无命令栏：棋盘按剩余高度自适应，重开/悔棋在窗口工具栏。
             SokobanBoardView(viewModel: viewModel)
                 .frame(maxWidth: maxBoardWidth, maxHeight: .infinity)
             #endif
@@ -94,24 +91,6 @@ struct SokobanView: View {
     #endif
 
     #if os(iOS)
-    /// iOS 头部：游戏名与状态；设置入口在导航栏右上角，macOS 全部收进工具栏。
-    private var header: some View {
-        HStack(alignment: .center, spacing: 12) {
-            VStack(alignment: .leading, spacing: 2) {
-                Text("Sokoban")
-                    .font(.caption.weight(.heavy))
-                    .foregroundStyle(theme.primary)
-                Text("推箱子")
-                    .font(.system(size: 34, weight: .heavy))
-            }
-
-            Spacer()
-
-            statusPill
-        }
-        .frame(maxWidth: .infinity)
-    }
-
     /// iOS 导航栏右上角的设置入口，popover 锚定按钮，紧凑宽度降级为 sheet。
     @ToolbarContentBuilder
     private var settingsToolbarItem: some ToolbarContent {
@@ -136,20 +115,6 @@ struct SokobanView: View {
                     .presentationCompactAdaptation(.sheet)
             }
         }
-    }
-
-    private var statusPill: some View {
-        Label(
-            viewModel.statusText,
-            systemImage: viewModel.isSolved ? "checkmark.seal.fill" : "shippingbox.fill"
-        )
-        .font(.headline.weight(.heavy))
-        .foregroundStyle(viewModel.isSolved ? theme.success : theme.textPrimary)
-        .padding(.horizontal, 16)
-        .frame(height: 44)
-        .background(theme.surface, in: RoundedRectangle(cornerRadius: 8))
-        .overlay { RoundedRectangle(cornerRadius: 8).stroke(theme.divider) }
-        .accessibilityIdentifier("toybox.sokoban.status")
     }
     #endif
 }

@@ -1,13 +1,11 @@
-import LumiUI
 import SwiftUI
 
-/// 华容道主界面：棋盘、方向键与对局命令；设置收进独立按钮。
+/// 华容道主界面：棋盘、方向键与对局命令。
 ///
 /// macOS 只保留棋盘与方向键，重开/悔棋与设置入口都在窗口工具栏；
-/// iOS 保留头部与棋盘下方的命令栏。
+/// iOS 设置在导航栏右上角，重开/悔棋留在棋盘下方。
 struct KlotskiView: View {
     @ObservedObject var viewModel: KlotskiViewModel
-    @LumiTheme private var theme
     #if os(iOS)
     @State private var showingSettings = false
     #endif
@@ -41,11 +39,10 @@ struct KlotskiView: View {
 
         return VStack(spacing: spacing) {
             #if os(iOS)
-            header
             KlotskiBoardView(viewModel: viewModel)
                 .frame(width: maxBoardWidth, height: maxBoardWidth * 5 / 4)
             #else
-            // macOS 无头部与命令栏：棋盘按剩余高度自适应，重开/悔棋在窗口工具栏。
+            // macOS 无命令栏：棋盘按剩余高度自适应，重开/悔棋在窗口工具栏。
             KlotskiBoardView(viewModel: viewModel)
                 .frame(maxWidth: maxBoardWidth, maxHeight: .infinity)
             #endif
@@ -90,23 +87,6 @@ struct KlotskiView: View {
     #endif
 
     #if os(iOS)
-    private var header: some View {
-        HStack(alignment: .center, spacing: 12) {
-            VStack(alignment: .leading, spacing: 2) {
-                Text("Klotski")
-                    .font(.caption.weight(.heavy))
-                    .foregroundStyle(theme.primary)
-                Text("华容道")
-                    .font(.system(size: 34, weight: .heavy))
-            }
-
-            Spacer()
-
-            statusPill
-        }
-        .frame(maxWidth: .infinity)
-    }
-
     /// iOS 导航栏右上角的设置入口，popover 锚定按钮，紧凑宽度降级为 sheet。
     @ToolbarContentBuilder
     private var settingsToolbarItem: some ToolbarContent {
@@ -131,20 +111,6 @@ struct KlotskiView: View {
                     .presentationCompactAdaptation(.sheet)
             }
         }
-    }
-
-    private var statusPill: some View {
-        Label(
-            viewModel.statusText,
-            systemImage: viewModel.isSolved ? "checkmark.seal.fill" : "rectangle.split.2x2"
-        )
-        .font(.headline.weight(.heavy))
-        .foregroundStyle(viewModel.isSolved ? theme.success : theme.textPrimary)
-        .padding(.horizontal, 16)
-        .frame(height: 44)
-        .background(theme.surface, in: RoundedRectangle(cornerRadius: 8))
-        .overlay { RoundedRectangle(cornerRadius: 8).stroke(theme.divider) }
-        .accessibilityIdentifier("toybox.klotski.status")
     }
     #endif
 }

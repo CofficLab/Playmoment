@@ -1,9 +1,9 @@
 import SwiftUI
 
-/// 国际象棋主界面：棋盘与对局命令；设置收进独立入口。
+/// 国际象棋主界面：棋盘与对局命令。
 ///
 /// macOS 只保留棋盘，新局/悔棋与设置入口都挂在窗口工具栏；
-/// iOS 头部保留游戏名、状态与齿轮设置按钮，命令栏留在棋盘下方。
+/// iOS 设置在导航栏右上角，新局/悔棋留在棋盘下方。
 struct ChessView: View {
     @ObservedObject var viewModel: ChessViewModel
     #if os(iOS)
@@ -41,13 +41,12 @@ struct ChessView: View {
 
         return VStack(spacing: spacing) {
             #if os(iOS)
-            header
             ChessBoardView(viewModel: viewModel)
                 .frame(width: maxBoardWidth, height: maxBoardWidth)
             commandBar
                 .frame(maxWidth: controlWidth)
             #else
-            // macOS 无头部与命令栏：棋盘按剩余高度自适应，新局/悔棋在窗口工具栏。
+            // macOS 无命令栏：棋盘按剩余高度自适应，新局/悔棋在窗口工具栏。
             ChessBoardView(viewModel: viewModel)
                 .frame(maxWidth: maxBoardWidth, maxHeight: .infinity)
             #endif
@@ -88,24 +87,6 @@ struct ChessView: View {
     #endif
 
     #if os(iOS)
-    /// iOS 头部：游戏名与状态；设置入口在导航栏右上角，macOS 全部收进工具栏。
-    private var header: some View {
-        HStack(alignment: .center, spacing: 12) {
-            VStack(alignment: .leading, spacing: 2) {
-                Text("ChessPod")
-                    .font(.caption.weight(.heavy))
-                    .foregroundStyle(Color.chessAccent)
-                Text("国际象棋")
-                    .font(.title.weight(.heavy))
-            }
-
-            Spacer()
-
-            statusPill
-        }
-        .frame(maxWidth: .infinity)
-    }
-
     /// iOS 导航栏右上角的设置入口，popover 锚定按钮，紧凑宽度降级为 sheet。
     @ToolbarContentBuilder
     private var settingsToolbarItem: some ToolbarContent {
@@ -130,18 +111,6 @@ struct ChessView: View {
                     .presentationCompactAdaptation(.sheet)
             }
         }
-    }
-
-    private var statusPill: some View {
-        Label(viewModel.statusText, systemImage: viewModel.status == .playing ? "scope" : "crown")
-            .font(.subheadline.weight(.heavy))
-            .fixedSize(horizontal: false, vertical: true)
-            .padding(.horizontal, 12)
-            .frame(minHeight: 44)
-            .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 8))
-            .overlay { RoundedRectangle(cornerRadius: 8).stroke(.black.opacity(0.12)) }
-            .accessibilityLabel("当前棋局状态，\(viewModel.statusText)")
-            .accessibilityIdentifier("toybox.chess.status")
     }
     #endif
 }

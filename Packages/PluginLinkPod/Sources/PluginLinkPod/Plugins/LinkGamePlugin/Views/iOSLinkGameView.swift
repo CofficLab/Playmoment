@@ -1,7 +1,7 @@
 import SwiftUI
 
 #if os(iOS)
-    /// iOS 主界面：紧凑头部（标题 / 状态）、棋盘与命令条。
+    /// iOS 主界面：棋盘与命令条。
     ///
     /// 难度等配置收进导航栏右上角设置按钮打开的设置面板，正文不再内联配置控件。
     struct LinkGameView: View {
@@ -11,15 +11,13 @@ import SwiftUI
 
         var body: some View {
             VStack(spacing: 0) {
-                LinkGameHeaderView(viewModel: viewModel)
-
                 LinkGameBoardView(viewModel: viewModel) {
                     LinkGameOverOverlayView(viewModel: viewModel)
                 }
 
                 LinkGameControlsView(viewModel: viewModel)
             }
-            // 高度锁定为滚动壳的视口高度：头部 / 控制条占据固定空间，
+            // 高度锁定为滚动壳的视口高度：控制条占据固定空间，
             // 棋盘拿到真实剩余高度后可整体放进屏幕（见 iOSLinkGameBoardView）。
             .containerRelativeFrame(.vertical)
             .toolbar { settingsToolbarItem }
