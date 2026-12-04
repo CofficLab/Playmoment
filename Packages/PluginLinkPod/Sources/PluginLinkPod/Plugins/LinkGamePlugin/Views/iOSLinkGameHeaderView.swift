@@ -1,12 +1,11 @@
 #if os(iOS)
     import SwiftUI
 
-    /// iOS 紧凑头部：游戏名、对局状态与设置入口。
+    /// iOS 紧凑头部：游戏名与对局状态。
     ///
-    /// 难度选择移入设置面板，头部不再内联任何配置控件。
+    /// 难度选择移入设置面板（入口在导航栏右上角），头部不再内联任何配置控件。
     struct LinkGameHeaderView: View {
         @ObservedObject var viewModel: LinkGameViewModel
-        @State private var showingSettings = false
 
         var body: some View {
             HStack(alignment: .center, spacing: 12) {
@@ -23,35 +22,6 @@
                 Spacer(minLength: 8)
 
                 statusPill
-
-                Button {
-                    showingSettings.toggle()
-                } label: {
-                    Image(systemName: "slider.horizontal.3")
-                        .font(.system(size: 16, weight: .semibold))
-                        .frame(width: 36, height: 36)
-                        .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 8))
-                        .overlay {
-                            RoundedRectangle(cornerRadius: 8).stroke(.black.opacity(0.12))
-                        }
-                        .contentShape(Rectangle())
-                }
-                .buttonStyle(.plain)
-                .accessibilityLabel("设置")
-                .accessibilityHint("打开难度、规则和对局进度设置")
-                .accessibilityIdentifier("toybox.link.settings")
-                .popover(isPresented: $showingSettings, arrowEdge: .bottom) {
-                    LinkGameSettingsPanel(viewModel: viewModel)
-                        .frame(
-                            minWidth: 320,
-                            idealWidth: 360,
-                            maxWidth: 400,
-                            minHeight: 420,
-                            idealHeight: 560,
-                            maxHeight: 680
-                        )
-                        .presentationCompactAdaptation(.sheet)
-                }
             }
             .padding(.horizontal, 20)
             .padding(.vertical, 12)

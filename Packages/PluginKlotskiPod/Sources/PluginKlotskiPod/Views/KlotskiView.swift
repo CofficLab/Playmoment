@@ -21,6 +21,7 @@ struct KlotskiView: View {
             }
             .scrollBounceBehavior(.basedOnSize)
         }
+        .toolbar { settingsToolbarItem }
         #else
         GeometryReader { proxy in
             content(width: proxy.size.width)
@@ -102,20 +103,19 @@ struct KlotskiView: View {
             Spacer()
 
             statusPill
+        }
+        .frame(maxWidth: .infinity)
+    }
 
+    /// iOS 导航栏右上角的设置入口，popover 锚定按钮，紧凑宽度降级为 sheet。
+    @ToolbarContentBuilder
+    private var settingsToolbarItem: some ToolbarContent {
+        ToolbarItem(placement: .topBarTrailing) {
             Button {
                 showingSettings.toggle()
             } label: {
                 Image(systemName: "slider.horizontal.3")
-                    .font(.system(size: 16, weight: .semibold))
-                    .frame(width: 36, height: 36)
-                    .background(theme.surface, in: RoundedRectangle(cornerRadius: 9))
-                    .overlay {
-                        RoundedRectangle(cornerRadius: 9).stroke(theme.divider)
-                    }
-                    .contentShape(Rectangle())
             }
-            .buttonStyle(.plain)
             .accessibilityLabel("设置")
             .accessibilityHint("打开关卡、步数和规则设置")
             .popover(isPresented: $showingSettings, arrowEdge: .bottom) {
@@ -131,7 +131,6 @@ struct KlotskiView: View {
                     .presentationCompactAdaptation(.sheet)
             }
         }
-        .frame(maxWidth: .infinity)
     }
 
     private var statusPill: some View {

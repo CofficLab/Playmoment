@@ -20,6 +20,7 @@ struct GomokuMainView: View {
             }
             .scrollBounceBehavior(.basedOnSize)
         }
+        .toolbar { settingsToolbarItem }
         #else
         GeometryReader { proxy in
             content(width: proxy.size.width)
@@ -84,7 +85,7 @@ struct GomokuMainView: View {
     #endif
 
     #if os(iOS)
-    /// iOS 头部：游戏名、状态与设置入口；macOS 全部收进工具栏。
+    /// iOS 头部：游戏名与状态；设置入口在导航栏右上角，macOS 全部收进工具栏。
     private var header: some View {
         HStack(alignment: .center, spacing: 12) {
             Text("五子棋")
@@ -93,20 +94,19 @@ struct GomokuMainView: View {
             Spacer()
 
             statusPill
+        }
+        .frame(maxWidth: .infinity)
+    }
 
+    /// iOS 导航栏右上角的设置入口，popover 锚定按钮，紧凑宽度降级为 sheet。
+    @ToolbarContentBuilder
+    private var settingsToolbarItem: some ToolbarContent {
+        ToolbarItem(placement: .topBarTrailing) {
             Button {
                 showingSettings.toggle()
             } label: {
                 Image(systemName: "slider.horizontal.3")
-                    .font(.system(size: 16, weight: .semibold))
-                    .frame(width: 36, height: 36)
-                    .background(theme.surface, in: RoundedRectangle(cornerRadius: 9))
-                    .overlay {
-                        RoundedRectangle(cornerRadius: 9).stroke(theme.divider)
-                    }
-                    .contentShape(Rectangle())
             }
-            .buttonStyle(.plain)
             .accessibilityLabel("设置")
             .accessibilityHint("打开模式、电脑强度、棋谱和规则设置")
             .popover(isPresented: $showingSettings, arrowEdge: .bottom) {
@@ -122,7 +122,6 @@ struct GomokuMainView: View {
                     .presentationCompactAdaptation(.sheet)
             }
         }
-        .frame(maxWidth: .infinity)
     }
 
     private var statusPill: some View {

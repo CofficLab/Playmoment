@@ -31,6 +31,7 @@ struct XiangqiView: View {
                 }
                 .scrollBounceBehavior(.basedOnSize)
             }
+            .toolbar { settingsToolbarItem }
             #else
             GeometryReader { proxy in
                 content(width: proxy.size.width)
@@ -38,20 +39,6 @@ struct XiangqiView: View {
             }
             #endif
         }
-        #if os(iOS)
-        .popover(isPresented: $showingSettings, arrowEdge: .bottom) {
-            XiangqiSettingsPanel(viewModel: viewModel)
-                .frame(
-                    minWidth: 340,
-                    idealWidth: 380,
-                    maxWidth: 420,
-                    minHeight: 440,
-                    idealHeight: 620,
-                    maxHeight: 720
-                )
-                .presentationCompactAdaptation(.sheet)
-        }
-        #endif
         .alert(
             viewModel.pendingChildConfirmation?.title ?? "",
             isPresented: Binding(
@@ -199,7 +186,7 @@ struct XiangqiView: View {
     #endif
 
     #if os(iOS)
-    /// iOS 头部：游戏名、状态、引导与设置入口；macOS 全部收进工具栏。
+    /// iOS 头部：游戏名、状态与引导；设置入口在导航栏右上角，macOS 全部收进工具栏。
     private func header(compact: Bool) -> some View {
         let title = VStack(alignment: .leading, spacing: 4) {
             Text("棋盘乐园")
@@ -235,32 +222,11 @@ struct XiangqiView: View {
             .padding(.vertical, 10)
             .xiangqiPanel(cornerRadius: XiangqiInterfaceSpec.panelCornerRadius)
 
-        let settingsButton = Button { showingSettings = true } label: {
-            Image(systemName: "gearshape.fill")
-                .font(.system(size: 17, weight: .bold))
-                .foregroundStyle(theme.primaryText)
-                .frame(
-                    width: XiangqiInterfaceSpec.minimumCommandHeight,
-                    height: XiangqiInterfaceSpec.minimumCommandHeight
-                )
-                .background(theme.panelBackground, in: Circle())
-                .overlay {
-                    Circle().stroke(theme.panelBorder)
-                }
-        }
-        .buttonStyle(.plain)
-        .accessibilityLabel("设置")
-        .accessibilityHint("打开玩法、难度、声音、课堂和成长记录设置")
-
         return Group {
             if compact {
                 VStack(alignment: .leading, spacing: 12) {
                     title
-                    HStack(alignment: .top, spacing: 10) {
-                        status
-                            .frame(maxWidth: .infinity, alignment: .leading)
-                        settingsButton
-                    }
+                    status
                     guidance
                 }
             } else {
@@ -268,14 +234,35 @@ struct XiangqiView: View {
                     title
                     Spacer()
                     VStack(alignment: .trailing, spacing: 10) {
-                        HStack(spacing: 10) {
-                            status
-                            settingsButton
-                        }
+                        status
                         guidance
                             .frame(width: 360, alignment: .trailing)
                     }
                 }
+            }
+        }
+    }
+
+    /// iOS 导航栏右上角的设置入口，popover 锚定按钮，紧凑宽度降级为 sheet。
+    @ToolbarContentBuilder
+    private var settingsToolbarItem: some ToolbarContent {
+        ToolbarItem(placement: .topBarTrailing) {
+            Button { showingSettings = true } label: {
+                Image(systemName: "gearshape.fill")
+            }
+            .accessibilityLabel("设置")
+            .accessibilityHint("打开玩法、难度、声音、课堂和成长记录设置")
+            .popover(isPresented: $showingSettings, arrowEdge: .bottom) {
+                XiangqiSettingsPanel(viewModel: viewModel)
+                    .frame(
+                        minWidth: 340,
+                        idealWidth: 380,
+                        maxWidth: 420,
+                        minHeight: 440,
+                        idealHeight: 620,
+                        maxHeight: 720
+                    )
+                    .presentationCompactAdaptation(.sheet)
             }
         }
     }
