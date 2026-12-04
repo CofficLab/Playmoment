@@ -31,6 +31,7 @@ struct XiangqiView: View {
                 }
                 .scrollBounceBehavior(.basedOnSize)
             }
+            .toolbar { settingsToolbarItem }
             #else
             GeometryReader { proxy in
                 content(width: proxy.size.width)
@@ -38,20 +39,6 @@ struct XiangqiView: View {
             }
             #endif
         }
-        #if os(iOS)
-        .popover(isPresented: $showingSettings, arrowEdge: .bottom) {
-            XiangqiSettingsPanel(viewModel: viewModel)
-                .frame(
-                    minWidth: 340,
-                    idealWidth: 380,
-                    maxWidth: 420,
-                    minHeight: 440,
-                    idealHeight: 620,
-                    maxHeight: 720
-                )
-                .presentationCompactAdaptation(.sheet)
-        }
-        #endif
         .alert(
             viewModel.pendingChildConfirmation?.title ?? "",
             isPresented: Binding(
@@ -110,11 +97,10 @@ struct XiangqiView: View {
 
         return VStack(spacing: spacing) {
             #if os(iOS)
-            header(compact: !isWide)
             XiangqiBoardView(viewModel: viewModel)
                 .frame(width: maxBoardWidth, height: maxBoardWidth / 0.86)
             #else
-            // macOS 无头部：棋盘按剩余高度自适应，占满可用空间。
+            // macOS 棋盘按剩余高度自适应，占满可用空间。
             XiangqiBoardView(viewModel: viewModel)
                 .frame(maxWidth: maxBoardWidth, maxHeight: .infinity)
             #endif
@@ -199,83 +185,26 @@ struct XiangqiView: View {
     #endif
 
     #if os(iOS)
-    /// iOS 头部：游戏名、状态、引导与设置入口；macOS 全部收进工具栏。
-    private func header(compact: Bool) -> some View {
-        let title = VStack(alignment: .leading, spacing: 4) {
-            Text("棋盘乐园")
-                .font(.caption.weight(.heavy))
-                .foregroundStyle(theme.accent)
-            Text("彩豆中国象棋")
-                .font(compact ? .largeTitle.weight(.heavy) : .system(size: 52, weight: .heavy, design: .rounded))
-                .minimumScaleFactor(0.82)
-            Text("点亮能走的位置，和朋友或电脑下一局。")
-                .font(.subheadline.weight(.semibold))
-                .foregroundStyle(theme.secondaryText)
-                .lineLimit(XiangqiInterfaceSpec.guidanceMaxLines)
-                .fixedSize(horizontal: false, vertical: true)
-        }
-
-        let status = Label(viewModel.displayStatusText, systemImage: viewModel.status == .playing ? "sparkles" : "crown.fill")
-            .font(.headline.weight(.heavy))
-            .foregroundStyle(theme.primaryText)
-            .lineLimit(XiangqiInterfaceSpec.compactStatusMaxLines)
-            .minimumScaleFactor(0.82)
-            .fixedSize(horizontal: false, vertical: true)
-            .padding(.horizontal, compact ? 12 : 16)
-            .frame(minHeight: XiangqiInterfaceSpec.minimumCommandHeight)
-            .xiangqiPanel(cornerRadius: XiangqiInterfaceSpec.panelCornerRadius)
-            .accessibilityLabel("当前棋局状态，\(viewModel.displayStatusText)")
-
-        let guidance = Label(viewModel.displayGuidanceText, systemImage: "star.bubble.fill")
-            .font(.subheadline.weight(.bold))
-            .foregroundStyle(theme.secondaryText)
-            .lineLimit(XiangqiInterfaceSpec.guidanceMaxLines)
-            .fixedSize(horizontal: false, vertical: true)
-            .padding(.horizontal, compact ? 12 : 14)
-            .padding(.vertical, 10)
-            .xiangqiPanel(cornerRadius: XiangqiInterfaceSpec.panelCornerRadius)
-
-        let settingsButton = Button { showingSettings = true } label: {
-            Image(systemName: "gearshape.fill")
-                .font(.system(size: 17, weight: .bold))
-                .foregroundStyle(theme.primaryText)
-                .frame(
-                    width: XiangqiInterfaceSpec.minimumCommandHeight,
-                    height: XiangqiInterfaceSpec.minimumCommandHeight
-                )
-                .background(theme.panelBackground, in: Circle())
-                .overlay {
-                    Circle().stroke(theme.panelBorder)
-                }
-        }
-        .buttonStyle(.plain)
-        .accessibilityLabel("设置")
-        .accessibilityHint("打开玩法、难度、声音、课堂和成长记录设置")
-
-        return Group {
-            if compact {
-                VStack(alignment: .leading, spacing: 12) {
-                    title
-                    HStack(alignment: .top, spacing: 10) {
-                        status
-                            .frame(maxWidth: .infinity, alignment: .leading)
-                        settingsButton
-                    }
-                    guidance
-                }
-            } else {
-                HStack(alignment: .bottom) {
-                    title
-                    Spacer()
-                    VStack(alignment: .trailing, spacing: 10) {
-                        HStack(spacing: 10) {
-                            status
-                            settingsButton
-                        }
-                        guidance
-                            .frame(width: 360, alignment: .trailing)
-                    }
-                }
+    /// iOS 导航栏右上角的设置入口，popover 锚定按钮，紧凑宽度降级为 sheet。
+    @ToolbarContentBuilder
+    private var settingsToolbarItem: some ToolbarContent {
+        ToolbarItem(placement: .topBarTrailing) {
+            Button { showingSettings = true } label: {
+                Image(systemName: "gearshape.fill")
+            }
+            .accessibilityLabel("设置")
+            .accessibilityHint("打开玩法、难度、声音、课堂和成长记录设置")
+            .popover(isPresented: $showingSettings, arrowEdge: .bottom) {
+                XiangqiSettingsPanel(viewModel: viewModel)
+                    .frame(
+                        minWidth: 340,
+                        idealWidth: 380,
+                        maxWidth: 420,
+                        minHeight: 440,
+                        idealHeight: 620,
+                        maxHeight: 720
+                    )
+                    .presentationCompactAdaptation(.sheet)
             }
         }
     }

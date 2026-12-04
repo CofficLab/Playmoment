@@ -1,12 +1,11 @@
-import LumiUI
 import SwiftUI
 
-/// 斗兽棋主界面：棋盘与对局命令；设置收进独立按钮。
+/// 斗兽棋主界面：棋盘与对局命令。
 ///
-/// macOS 只保留棋盘，新局/悔棋与设置都在窗口工具栏；iOS 保留头部与棋盘下方的命令栏。
+/// macOS 只保留棋盘，新局/悔棋与设置都在窗口工具栏；iOS 设置在导航栏右上角，
+/// 新局/悔棋留在棋盘下方。
 struct JungleChessView: View {
     @ObservedObject var viewModel: JungleChessViewModel
-    @LumiTheme private var theme
     #if os(iOS)
     @State private var showingSettings = false
     #endif
@@ -20,6 +19,7 @@ struct JungleChessView: View {
             }
             .scrollBounceBehavior(.basedOnSize)
         }
+        .toolbar { settingsToolbarItem }
         #else
         GeometryReader { proxy in
             content(width: proxy.size.width)
@@ -41,13 +41,12 @@ struct JungleChessView: View {
 
         return VStack(spacing: spacing) {
             #if os(iOS)
-            header
             JungleChessBoardView(viewModel: viewModel)
                 .frame(width: maxBoardWidth, height: maxBoardWidth * 9 / 7)
             commandBar
                 .frame(maxWidth: commandWidth)
             #else
-            // macOS 无头部与命令栏：棋盘按剩余高度自适应，新局/悔棋在窗口工具栏。
+            // macOS 无命令栏：棋盘按剩余高度自适应，新局/悔棋在窗口工具栏。
             JungleChessBoardView(viewModel: viewModel)
                 .frame(maxWidth: maxBoardWidth, maxHeight: .infinity)
             #endif
@@ -84,34 +83,15 @@ struct JungleChessView: View {
     #endif
 
     #if os(iOS)
-    /// iOS 头部：游戏名、状态与设置入口；macOS 全部收进工具栏。
-    private var header: some View {
-        HStack(alignment: .center, spacing: 12) {
-            VStack(alignment: .leading, spacing: 2) {
-                Text("JungleChess")
-                    .font(.caption.weight(.heavy))
-                    .foregroundStyle(theme.primary)
-                Text("斗兽棋")
-                    .font(.system(size: 34, weight: .heavy))
-            }
-
-            Spacer()
-
-            statusPill
-
+    /// iOS 导航栏右上角的设置入口，popover 锚定按钮，紧凑宽度降级为 sheet。
+    @ToolbarContentBuilder
+    private var settingsToolbarItem: some ToolbarContent {
+        ToolbarItem(placement: .topBarTrailing) {
             Button {
                 showingSettings.toggle()
             } label: {
                 Image(systemName: "slider.horizontal.3")
-                    .font(.system(size: 16, weight: .semibold))
-                    .frame(width: 36, height: 36)
-                    .background(theme.surface, in: RoundedRectangle(cornerRadius: 9))
-                    .overlay {
-                        RoundedRectangle(cornerRadius: 9).stroke(theme.divider)
-                    }
-                    .contentShape(Rectangle())
             }
-            .buttonStyle(.plain)
             .accessibilityLabel("设置")
             .accessibilityHint("打开子力、棋谱和规则设置")
             .popover(isPresented: $showingSettings, arrowEdge: .bottom) {
@@ -127,20 +107,6 @@ struct JungleChessView: View {
                     .presentationCompactAdaptation(.sheet)
             }
         }
-        .frame(maxWidth: .infinity)
-    }
-
-    private var statusPill: some View {
-        Label(
-            viewModel.statusText,
-            systemImage: viewModel.status == .playing ? "pawprint" : "flag.checkered"
-        )
-        .font(.headline.weight(.heavy))
-        .padding(.horizontal, 16)
-        .frame(height: 44)
-        .background(theme.surface, in: RoundedRectangle(cornerRadius: 8))
-        .overlay { RoundedRectangle(cornerRadius: 8).stroke(theme.divider) }
-        .accessibilityIdentifier("toybox.junglechess.status")
     }
     #endif
 }
@@ -296,6 +262,8 @@ struct JungleChessBoardView: View {
             }
         }
         .frame(width: cell * 0.86, height: cell * 0.86)
+        // 蓝方坐在棋盘对面：棋子转 180°，字和插画才朝向蓝方玩家。
+        .rotationEffect(.degrees(piece.side == .blue ? 180 : 0))
         .shadow(color: .black.opacity(0.25), radius: cell * 0.06, y: cell * 0.03)
         .allowsHitTesting(false)
     }

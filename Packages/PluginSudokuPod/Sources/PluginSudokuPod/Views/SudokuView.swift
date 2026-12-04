@@ -1,13 +1,11 @@
-import LumiUI
 import SwiftUI
 
-/// 数独主界面：棋盘、数字键盘与对局命令；设置收进独立按钮。
+/// 数独主界面：棋盘、数字键盘与对局命令。
 ///
 /// macOS 只保留棋盘与数字键盘，新局/悔棋与设置入口都在窗口工具栏；
-/// iOS 保留头部与棋盘下方的命令栏。
+/// iOS 设置在导航栏右上角，新局/悔棋留在棋盘下方。
 struct SudokuView: View {
     @ObservedObject var viewModel: SudokuViewModel
-    @LumiTheme private var theme
     #if os(iOS)
     @State private var showingSettings = false
     #endif
@@ -21,6 +19,7 @@ struct SudokuView: View {
             }
             .scrollBounceBehavior(.basedOnSize)
         }
+        .toolbar { settingsToolbarItem }
         #else
         GeometryReader { proxy in
             content(width: proxy.size.width)
@@ -40,11 +39,10 @@ struct SudokuView: View {
 
         return VStack(spacing: spacing) {
             #if os(iOS)
-            header
             SudokuBoardView(viewModel: viewModel)
                 .frame(width: maxBoardWidth, height: maxBoardWidth)
             #else
-            // macOS 无头部与命令栏：棋盘按剩余高度自适应，新局/悔棋在窗口工具栏。
+            // macOS 无命令栏：棋盘按剩余高度自适应，新局/悔棋在窗口工具栏。
             SudokuBoardView(viewModel: viewModel)
                 .frame(maxWidth: maxBoardWidth, maxHeight: .infinity)
             #endif
@@ -89,33 +87,15 @@ struct SudokuView: View {
     #endif
 
     #if os(iOS)
-    private var header: some View {
-        HStack(alignment: .center, spacing: 12) {
-            VStack(alignment: .leading, spacing: 2) {
-                Text("Sudoku")
-                    .font(.caption.weight(.heavy))
-                    .foregroundStyle(theme.primary)
-                Text("数独")
-                    .font(.system(size: 34, weight: .heavy))
-            }
-
-            Spacer()
-
-            statusPill
-
+    /// iOS 导航栏右上角的设置入口，popover 锚定按钮，紧凑宽度降级为 sheet。
+    @ToolbarContentBuilder
+    private var settingsToolbarItem: some ToolbarContent {
+        ToolbarItem(placement: .topBarTrailing) {
             Button {
                 showingSettings.toggle()
             } label: {
                 Image(systemName: "slider.horizontal.3")
-                    .font(.system(size: 16, weight: .semibold))
-                    .frame(width: 36, height: 36)
-                    .background(theme.surface, in: RoundedRectangle(cornerRadius: 9))
-                    .overlay {
-                        RoundedRectangle(cornerRadius: 9).stroke(theme.divider)
-                    }
-                    .contentShape(Rectangle())
             }
-            .buttonStyle(.plain)
             .accessibilityLabel("设置")
             .accessibilityHint("打开难度、进度和规则设置")
             .popover(isPresented: $showingSettings, arrowEdge: .bottom) {
@@ -131,21 +111,6 @@ struct SudokuView: View {
                     .presentationCompactAdaptation(.sheet)
             }
         }
-        .frame(maxWidth: .infinity)
-    }
-
-    private var statusPill: some View {
-        Label(
-            viewModel.statusText,
-            systemImage: viewModel.isSolved ? "checkmark.seal.fill" : "square.grid.3x3"
-        )
-        .font(.headline.weight(.heavy))
-        .foregroundStyle(viewModel.isSolved ? theme.success : theme.textPrimary)
-        .padding(.horizontal, 16)
-        .frame(height: 44)
-        .background(theme.surface, in: RoundedRectangle(cornerRadius: 8))
-        .overlay { RoundedRectangle(cornerRadius: 8).stroke(theme.divider) }
-        .accessibilityIdentifier("toybox.sudoku.status")
     }
     #endif
 }

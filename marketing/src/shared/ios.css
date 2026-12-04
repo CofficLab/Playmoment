@@ -1,0 +1,213 @@
+/* PlayMoment iOS arcade library — 440 × 956 CSS px canvas, rendered at 3×
+   (1320 × 2868, iPhone 6.9"). */
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body.ios {
+  width: 440px;
+  height: 956px;
+  overflow: hidden;
+  background: #0b0c11;
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'PingFang SC',
+    'Hiragino Sans', 'Apple SD Gothic Neo', 'Helvetica Neue', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: geometricPrecision;
+}
+
+.iphone {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 440px;
+  height: 956px;
+  overflow: hidden;
+  color: #fff;
+  background:
+    radial-gradient(120% 70% at 85% -6%, rgba(84, 92, 186, 0.42), rgba(84, 92, 186, 0) 62%),
+    radial-gradient(110% 60% at -10% 108%, rgba(122, 36, 132, 0.34), rgba(122, 36, 132, 0) 60%),
+    linear-gradient(180deg, #121420 0%, #0c0d14 58%, #0a0b10 100%);
+}
+
+/* ===================== Status bar ===================== */
+
+.p-status {
+  flex-shrink: 0;
+  height: 56px;
+  padding: 10px 30px 0 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.p-time { font-size: 16.5px; font-weight: 600; letter-spacing: 0.01em; }
+.p-sys { display: flex; align-items: center; gap: 6px; color: rgba(255, 255, 255, 0.92); }
+
+.p-nav {
+  flex-shrink: 0;
+  height: 44px;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+}
+.p-nav-lead { flex: 1; }
+.p-nav-trail { display: flex; align-items: center; gap: 16px; color: rgba(255, 255, 255, 0.86); }
+
+.p-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 0 16px;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.p-home {
+  position: absolute;
+  left: 50%;
+  bottom: 8px;
+  width: 140px;
+  height: 5px;
+  margin-left: -70px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.85);
+  z-index: 9;
+}
+
+/* ===================== Library ===================== */
+
+.lib-head { margin-top: 4px; }
+.lib-caption {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 2.5px;
+  color: rgba(255, 255, 255, 0.55);
+}
+.lib-title { margin-top: 4px; font-size: 34px; font-weight: 700; letter-spacing: -0.4px; }
+.lib-sub { margin-top: 6px; font-size: 15px; color: rgba(255, 255, 255, 0.62); }
+
+.lib-grid {
+  margin-top: 20px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  align-content: start;
+}
+
+.gcard {
+  display: flex;
+  flex-direction: column;
+  min-height: 164px;
+  padding: 16px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, var(--from), var(--to));
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.38);
+}
+.gcard-row { display: flex; align-items: flex-start; }
+.gicon {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 15px;
+  background: rgba(255, 255, 255, 0.18);
+  color: #fff;
+}
+.glast {
+  margin-left: auto;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.22);
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.gspacer { flex: 1; min-height: 18px; }
+.gtitle { font-size: 17px; font-weight: 600; line-height: 1.25; }
+.gplay {
+  margin-top: 5px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.82);
+}
+.gplay svg { opacity: 0.85; }
+
+/* ===================== Game screens ===================== */
+
+.game-head {
+  margin-top: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.game-title { font-size: 26px; font-weight: 700; letter-spacing: -0.3px; }
+
+
+.xiangqi-wrap,
+.snake-wrap,
+.sudoku-wrap {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+}
+
+.game-actions {
+  flex-shrink: 0;
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  margin: 16px 0 26px;
+}
+
+/* ===================== Settings sheet ===================== */
+
+.sheet-backdrop { position: absolute; inset: 0; background: rgba(5, 6, 10, 0.55); z-index: 5; }
+.sheet {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 88%;
+  padding: 10px 18px 34px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 38px 38px 0 0;
+  background: #191b24;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 -24px 70px rgba(0, 0, 0, 0.55);
+  z-index: 6;
+}
+.sheet-grabber { width: 40px; height: 5px; margin: 0 auto 10px; border-radius: 3px; background: rgba(255, 255, 255, 0.26); }
+.sheet-title { font-size: 28px; font-weight: 700; margin: 2px 4px 10px; }
+.sheet-section {
+  margin: 12px 6px 7px;
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.45);
+}
+.sheet-card {
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.055);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  overflow: hidden;
+}
+.srow {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 11px 14px;
+  font-size: 15px;
+}
+.srow + .srow { border-top: 1px solid rgba(255, 255, 255, 0.07); }
+.srow-icon { display: grid; place-items: center; }
+.srow-label { flex: 1; }
+.srow-value { font-size: 14px; color: rgba(255, 255, 255, 0.5); }
+.srow-chev { color: rgba(255, 255, 255, 0.34); display: flex; }

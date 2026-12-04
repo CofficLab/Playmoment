@@ -42,7 +42,7 @@ struct ToyboxMobileShell: View {
             NavigationStack(path: $path) {
                 library
                     .navigationDestination(for: String.self) { id in
-                        GameScreenView(model: model, gameID: id, path: $path)
+                        GameScreenView(model: model, gameID: id)
                     }
             }
             .onChange(of: model.itemsRevision) { _, _ in
@@ -305,11 +305,12 @@ private struct GameCardPressStyle: ButtonStyle {
 // MARK: - Game Screen
 
 /// 全屏游戏页：渲染当前激活入口注入的内容视图。
+///
+/// 导航栏右上角留给各游戏自己的设置入口；返回游戏库用系统返回键。
 @MainActor
 private struct GameScreenView: View {
     @ObservedObject var model: GameLibraryModel
     let gameID: String
-    @Binding var path: [String]
 
     var body: some View {
         Group {
@@ -324,17 +325,6 @@ private struct GameScreenView: View {
         // 标题留空：每个游戏自带内容区标题，避免导航栏与页内双标题。
         .navigationTitle("")
         .navigationBarTitleDisplayMode(.inline)
-        .toolbar {
-            ToolbarItem(placement: .topBarTrailing) {
-                Button {
-                    path = []
-                } label: {
-                    Image(systemName: "square.grid.2x2")
-                }
-                .accessibilityLabel(String(localized: "Game Library"))
-                .accessibilityIdentifier("toybox.game.library-button")
-            }
-        }
         .accessibilityIdentifier("toybox.game.\(gameID)")
     }
 }
