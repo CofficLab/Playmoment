@@ -1,7 +1,7 @@
 "App Name" = "PlayMoment";
-"Game Library" = "Game Library";
-"%lld games, one tap to play" = "%lld games, one tap to play";
-"No games enabled" = "No games enabled";
-"Last played" = "Last played";
-"Play" = "Play";
-"Settings" = "Settings";
+"Game Library" = "Spelbibliotek";
+"%lld games, one tap to play" = "%lld spel, ett tryck för att spela";
+"No games enabled" = "Inga spel aktiverade";
+"Last played" = "Senast spelad";
+"Play" = "Spela";
+"Settings" = "Inställningar";

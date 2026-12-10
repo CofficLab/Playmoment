@@ -1,7 +1,7 @@
 "App Name" = "PlayMoment";
-"Game Library" = "Game Library";
-"%lld games, one tap to play" = "%lld games, one tap to play";
-"No games enabled" = "No games enabled";
-"Last played" = "Last played";
-"Play" = "Play";
-"Settings" = "Settings";
+"Game Library" = "गेम लाइब्रेरी";
+"%lld games, one tap to play" = "%lld गेम, खेलने के लिए एक टैप";
+"No games enabled" = "कोई गेम सक्षम नहीं";
+"Last played" = "अंतिम बार खेला";
+"Play" = "खेलें";
+"Settings" = "सेटिंग्स";

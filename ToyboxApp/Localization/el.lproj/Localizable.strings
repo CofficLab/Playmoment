@@ -1,7 +1,7 @@
 "App Name" = "PlayMoment";
-"Game Library" = "Game Library";
-"%lld games, one tap to play" = "%lld games, one tap to play";
-"No games enabled" = "No games enabled";
-"Last played" = "Last played";
-"Play" = "Play";
-"Settings" = "Settings";
+"Game Library" = "Βιβλιοθήκη παιχνιδιών";
+"%lld games, one tap to play" = "%lld παιχνίδια, ένα πάτημα για παιχνίδι";
+"No games enabled" = "Κανένα παιχνίδι δεν είναι ενεργό";
+"Last played" = "Τελευταία φορά που παίχτηκε";
+"Play" = "Παίξε";
+"Settings" = "Ρυθμίσεις";

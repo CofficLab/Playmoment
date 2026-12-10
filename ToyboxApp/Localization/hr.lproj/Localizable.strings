@@ -1,7 +1,7 @@
 "App Name" = "PlayMoment";
-"Game Library" = "Game Library";
-"%lld games, one tap to play" = "%lld games, one tap to play";
-"No games enabled" = "No games enabled";
-"Last played" = "Last played";
-"Play" = "Play";
-"Settings" = "Settings";
+"Game Library" = "Biblioteka igara";
+"%lld games, one tap to play" = "%lld igara, jedan dodir za igranje";
+"No games enabled" = "Nema omogućenih igara";
+"Last played" = "Zadnje igrano";
+"Play" = "Igraj";
+"Settings" = "Postavke";

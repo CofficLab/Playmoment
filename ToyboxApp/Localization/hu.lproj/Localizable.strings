@@ -1,7 +1,7 @@
 "App Name" = "PlayMoment";
-"Game Library" = "Game Library";
-"%lld games, one tap to play" = "%lld games, one tap to play";
-"No games enabled" = "No games enabled";
-"Last played" = "Last played";
-"Play" = "Play";
-"Settings" = "Settings";
+"Game Library" = "Játékok könyvtára";
+"%lld games, one tap to play" = "%lld játék, egy koppintás az indításhoz";
+"No games enabled" = "Nincs engedélyezett játék";
+"Last played" = "Utoljára játszva";
+"Play" = "Játék";
+"Settings" = "Beállítások";

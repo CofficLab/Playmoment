@@ -1,7 +1,7 @@
 "App Name" = "PlayMoment";
-"Game Library" = "Game Library";
-"%lld games, one tap to play" = "%lld games, one tap to play";
-"No games enabled" = "No games enabled";
-"Last played" = "Last played";
-"Play" = "Play";
-"Settings" = "Settings";
+"Game Library" = "ספריית משחקים";
+"%lld games, one tap to play" = "%lld משחקים, הקשה אחת לשחק";
+"No games enabled" = "אין משחקים מופעלים";
+"Last played" = "שוחק לאחרונה";
+"Play" = "שחק";
+"Settings" = "הגדרות";
